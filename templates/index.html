@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>F1 Lap Time Predictor</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1a1a2e; color: #eee; padding: 40px; }
+        h1 { color: #e50000; }
+        form { background: #16213e; padding: 30px; border-radius: 10px; max-width: 500px; }
+        label { display: block; margin-top: 15px; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: none; }
+        button { margin-top: 20px; padding: 10px 30px; background: #e50000; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        .result { margin-top: 20px; font-size: 22px; color: #00d4ff; }
+    </style>
+</head>
+<body>
+    <h1>🏎️ F1 Lap Time Predictor</h1>
+    <form method="POST">
+        <label>Driver</label>
+        <select name="driver">
+            <option>VER</option><option>GAS</option><option>PER</option>
+            <option>ALO</option><option>LEC</option><option>STR</option>
+            <option>SAR</option><option>MAG</option><option>DEV</option>
+            <option>TSU</option><option>ALB</option><option>ZHO</option>
+            <option>HUL</option><option>OCO</option><option>NOR</option>
+            <option>HAM</option><option>SAI</option><option>RUS</option>
+            <option>BOT</option><option>PIA</option><option>LAW</option>
+            <option>RIC</option>
+        </select>
+
+        <label>Race</label>
+        <select name="race">
+            <option>Bahrain</option>
+            <option>Monaco</option>
+            <option>Monza</option>
+        </select>
+
+        <label>Lap Number</label>
+        <input type="number" name="lap_number" required>
+
+        <label>Compound</label>
+        <select name="compound">
+            <option>SOFT</option>
+            <option>HARD</option>
+            <option>MEDIUM</option>
+            <option>INTERMEDIATE</option>
+            <option>WET</option>
+        </select>
+
+        <label>Tyre Life (laps)</label>
+        <input type="number" name="tyre_life" required>
+
+        <label>Year</label>
+        <input type="number" name="year" value="2024" required>
+
+        <button type="submit">Predict Lap Time</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">⏱️ Predicted Lap Time: {{ prediction }}</div>
+    {% endif %}
+</body>
+</html>

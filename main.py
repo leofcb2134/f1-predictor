@@ -31,4 +31,11 @@ print(df.head())
 df.to_csv('f1_laps.csv',index = False)
 print("Saved!")
 
+avg_laptimes = df.groupby('Driver')['LapTimeSeconds'].mean().sort_values()
 
+print("Average Lap Times by Driver:")
+print(avg_laptimes)
+
+print("\n Fastest Driver per Race:")
+print(df.groupby(['Race','Driver'])['LapTimeSeconds'].mean().groupby('Race').idxmin())
+print(df.groupby('Driver')['LapTimeSeconds'].count().sort_values())
